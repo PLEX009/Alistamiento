@@ -1,0 +1,712 @@
+{
+    "proyecto": {
+        "codigo_proyecto_sofia": "2537295",
+        "codigo_programa_sofia": "228118",
+        "nombre_proyecto": "CONSTRUCCIÓN DE SOFTWARE INTEGRADOR DE TECNOLOGÍAS ORIENTADAS A SERVICIOS PARA PALMIRA Y SU ZONA DE INFLUENCIA",
+        "tiempo_ejecucion_meses": "27"
+    },
+    "fases_competencias": [
+        {
+            "codigo_resultado": "593343",
+            "fase": "ANALISIS"
+        },
+        {
+            "codigo_resultado": "593151",
+            "fase": "ANALISIS"
+        },
+        {
+            "codigo_resultado": "593152",
+            "fase": "ANALISIS"
+        },
+        {
+            "codigo_resultado": "593153",
+            "fase": "ANALISIS"
+        },
+        {
+            "codigo_resultado": "593154",
+            "fase": "ANALISIS"
+        },
+        {
+            "codigo_resultado": "593344",
+            "fase": "ANALISIS"
+        },
+        {
+            "codigo_resultado": "593345",
+            "fase": "ANALISIS"
+        },
+        {
+            "codigo_resultado": "593346",
+            "fase": "ANALISIS"
+        },
+        {
+            "codigo_resultado": "593347",
+            "fase": "ANALISIS"
+        },
+        {
+            "codigo_resultado": "592373",
+            "fase": "ANALISIS"
+        },
+        {
+            "codigo_resultado": "592374",
+            "fase": "ANALISIS"
+        },
+        {
+            "codigo_resultado": "593115",
+            "fase": "ANALISIS"
+        },
+        {
+            "codigo_resultado": "593225",
+            "fase": "ANALISIS"
+        },
+        {
+            "codigo_resultado": "592375",
+            "fase": "ANALISIS"
+        },
+        {
+            "codigo_resultado": "593117",
+            "fase": "ANALISIS"
+        },
+        {
+            "codigo_resultado": "593060",
+            "fase": "ANALISIS"
+        },
+        {
+            "codigo_resultado": "593061",
+            "fase": "ANALISIS"
+        },
+        {
+            "codigo_resultado": "593062",
+            "fase": "ANALISIS"
+        },
+        {
+            "codigo_resultado": "593224",
+            "fase": "ANALISIS"
+        },
+        {
+            "codigo_resultado": "593226",
+            "fase": "ANALISIS"
+        },
+        {
+            "codigo_resultado": "593227",
+            "fase": "ANALISIS"
+        },
+        {
+            "codigo_resultado": "593105",
+            "fase": "EJECUCION"
+        },
+        {
+            "codigo_resultado": "593106",
+            "fase": "EJECUCION"
+        },
+        {
+            "codigo_resultado": "593108",
+            "fase": "EJECUCION"
+        },
+        {
+            "codigo_resultado": "593146",
+            "fase": "EJECUCION"
+        },
+        {
+            "codigo_resultado": "593155",
+            "fase": "EJECUCION"
+        },
+        {
+            "codigo_resultado": "593157",
+            "fase": "EJECUCION"
+        },
+        {
+            "codigo_resultado": "593104",
+            "fase": "EJECUCION"
+        },
+        {
+            "codigo_resultado": "593107",
+            "fase": "EJECUCION"
+        },
+        {
+            "codigo_resultado": "593113",
+            "fase": "EJECUCION"
+        },
+        {
+            "codigo_resultado": "593116",
+            "fase": "EJECUCION"
+        },
+        {
+            "codigo_resultado": "593121",
+            "fase": "EJECUCION"
+        },
+        {
+            "codigo_resultado": "593122",
+            "fase": "EJECUCION"
+        },
+        {
+            "codigo_resultado": "590803",
+            "fase": "EVALUACION"
+        },
+        {
+            "codigo_resultado": "593109",
+            "fase": "EVALUACION"
+        },
+        {
+            "codigo_resultado": "593110",
+            "fase": "EVALUACION"
+        },
+        {
+            "codigo_resultado": "593111",
+            "fase": "EVALUACION"
+        },
+        {
+            "codigo_resultado": "593112",
+            "fase": "EVALUACION"
+        },
+        {
+            "codigo_resultado": "593114",
+            "fase": "EVALUACION"
+        },
+        {
+            "codigo_resultado": "593243",
+            "fase": "EVALUACION"
+        },
+        {
+            "codigo_resultado": "593244",
+            "fase": "EVALUACION"
+        },
+        {
+            "codigo_resultado": "593245",
+            "fase": "EVALUACION"
+        },
+        {
+            "codigo_resultado": "593246",
+            "fase": "EVALUACION"
+        },
+        {
+            "codigo_resultado": "593144",
+            "fase": "EVALUACION"
+        },
+        {
+            "codigo_resultado": "593145",
+            "fase": "EVALUACION"
+        },
+        {
+            "codigo_resultado": "593259",
+            "fase": "EVALUACION"
+        },
+        {
+            "codigo_resultado": "593340",
+            "fase": "EVALUACION"
+        },
+        {
+            "codigo_resultado": "593341",
+            "fase": "EVALUACION"
+        },
+        {
+            "codigo_resultado": "593342",
+            "fase": "EVALUACION"
+        },
+        {
+            "codigo_resultado": "593100",
+            "fase": "PLANEACION"
+        },
+        {
+            "codigo_resultado": "593118",
+            "fase": "ANALISIS"
+        },
+        {
+            "codigo_resultado": "593119",
+            "fase": "ANALISIS"
+        },
+        {
+            "codigo_resultado": "593120",
+            "fase": "ANALISIS"
+        },
+        {
+            "codigo_resultado": "593156",
+            "fase": "ANALISIS"
+        },
+        {
+            "codigo_resultado": "593158",
+            "fase": "ANALISIS"
+        },
+        {
+            "codigo_resultado": "593149",
+            "fase": "PLANEACION"
+        },
+        {
+            "codigo_resultado": "593150",
+            "fase": "PLANEACION"
+        },
+        {
+            "codigo_resultado": "593235",
+            "fase": "PLANEACION"
+        },
+        {
+            "codigo_resultado": "593236",
+            "fase": "PLANEACION"
+        },
+        {
+            "codigo_resultado": "593237",
+            "fase": "PLANEACION"
+        },
+        {
+            "codigo_resultado": "593238",
+            "fase": "PLANEACION"
+        },
+        {
+            "codigo_resultado": "592376",
+            "fase": "PLANEACION"
+        },
+        {
+            "codigo_resultado": "593159",
+            "fase": "PLANEACION"
+        },
+        {
+            "codigo_resultado": "593160",
+            "fase": "PLANEACION"
+        },
+        {
+            "codigo_resultado": "593161",
+            "fase": "PLANEACION"
+        },
+        {
+            "codigo_resultado": "593162",
+            "fase": "PLANEACION"
+        },
+        {
+            "codigo_resultado": "593255",
+            "fase": "PLANEACION"
+        },
+        {
+            "codigo_resultado": "593256",
+            "fase": "PLANEACION"
+        },
+        {
+            "codigo_resultado": "593257",
+            "fase": "PLANEACION"
+        },
+        {
+            "codigo_resultado": "593258",
+            "fase": "PLANEACION"
+        }
+    ],
+    "fases_resultados": [
+        {
+            "nombre_resultado": "IDENTIFICAR LA DINÁMICA ORGANIZACIONAL DEL SENA Y EL ROL DE LA FORMACIÓN PROFESIONAL INTEGRAL DE ACUERDO CON SU PROYECTO DE VIDA Y EL DESARROLLO PROFESIONAL.",
+            "codigo_completo": "593343 - 01",
+            "codigo_corto": "01",
+            "fase": "ANALISIS"
+        },
+        {
+            "nombre_resultado": "APLICAR FUNCIONALIDADES DE HERRAMIENTAS Y SERVICIOS TIC, DE ACUERDO CON MANUALES DE USO, PROCEDIMIENTOS ESTABLECIDOS Y BUENAS PRÁCTICAS.",
+            "codigo_completo": "593151 - 02",
+            "codigo_corto": "02",
+            "fase": "ANALISIS"
+        },
+        {
+            "nombre_resultado": "OPTIMIZAR LOS RESULTADOS, DE ACUERDO CON LA VERIFICACIÓN.",
+            "codigo_completo": "593152 - 04",
+            "codigo_corto": "04",
+            "fase": "ANALISIS"
+        },
+        {
+            "nombre_resultado": "EVALUAR LOS RESULTADOS, DE ACUERDO CON LOS REQUERIMIENTOS.",
+            "codigo_completo": "593153 - 03",
+            "codigo_corto": "03",
+            "fase": "ANALISIS"
+        },
+        {
+            "nombre_resultado": "ALISTAR HERRAMIENTAS DE TECNOLOGÍAS DE LA INFORMACIÓN Y LA COMUNICACIÓN (TIC), DE ACUERDO CON LAS NECESIDADES DE PROCESAMIENTO DE INFORMACIÓN Y COMUNICACIÓN.",
+            "codigo_completo": "593154 - 01",
+            "codigo_corto": "01",
+            "fase": "ANALISIS"
+        },
+        {
+            "nombre_resultado": "RECOLECTAR INFORMACIÓN DEL SOFTWARE A CONSTRUIR DE ACUERDO CON LAS NECESIDADES DEL CLIENTE.",
+            "codigo_completo": "593344 - 02",
+            "codigo_corto": "02",
+            "fase": "ANALISIS"
+        },
+        {
+            "nombre_resultado": "VALIDAR EL INFORME DE REQUISITOS DE ACUERDO CON LAS NECESIDADES DEL CLIENTE.",
+            "codigo_completo": "593345 - 04",
+            "codigo_corto": "04",
+            "fase": "ANALISIS"
+        },
+        {
+            "nombre_resultado": "CARACTERIZAR LOS PROCESOS DE LA ORGANIZACIÓN DE ACUERDO CON EL SOFTWARE A CONSTRUIR.",
+            "codigo_completo": "593346 - 01",
+            "codigo_corto": "01",
+            "fase": "ANALISIS"
+        },
+        {
+            "nombre_resultado": "ESTABLECER LOS REQUISITOS DEL SOFTWARE DE ACUERDO CON LA INFORMACIÓN RECOLECTADA.",
+            "codigo_completo": "593347 - 03",
+            "codigo_corto": "03",
+            "fase": "ANALISIS"
+        },
+        {
+            "nombre_resultado": "MODELAR LAS FUNCIONES DEL SOFTWARE DE ACUERDO CON EL INFORME DE REQUISITOS.",
+            "codigo_completo": "592373 - 02",
+            "codigo_corto": "02",
+            "fase": "ANALISIS"
+        },
+        {
+            "nombre_resultado": "VERIFICAR LOS MODELOS REALIZADOS EN LA FASE DE ANÁLISIS DE ACUERDO CON LO ESTABLECIDO EN EL INFORME DE REQUISITOS.",
+            "codigo_completo": "592374 - 04",
+            "codigo_corto": "04",
+            "fase": "ANALISIS"
+        },
+        {
+            "nombre_resultado": "INTERCAMBIAR OPINIONES SOBRE SITUACIONES COTIDIANAS Y LABORALES ACTUALES, PASADAS Y FUTURAS EN CONTEXTOS SOCIALES ORALES Y ESCRITOS.",
+            "codigo_completo": "593115 - 02",
+            "codigo_corto": "02",
+            "fase": "ANALISIS"
+        },
+        {
+            "nombre_resultado": "ANALIZAR LOS COMPONENTES DE LA COMUNICACIÓN SEGÚN SUS CARACTERÍSTICAS, INTENCIONALIDAD Y CONTEXTO.",
+            "codigo_completo": "593225 - 01",
+            "codigo_corto": "01",
+            "fase": "ANALISIS"
+        },
+        {
+            "nombre_resultado": "PLANEAR ACTIVIDADES DE ANÁLISIS DE ACUERDO CON LA METODOLOGÍA SELECCIONADA.",
+            "codigo_completo": "592375 - 01",
+            "codigo_corto": "01",
+            "fase": "ANALISIS"
+        },
+        {
+            "nombre_resultado": "COMPRENDER INFORMACIÓN SOBRE SITUACIONES COTIDIANAS Y LABORALES ACTUALES Y FUTURAS A TRAVÉS DE INTERACCIONES SOCIALES DE FORMA ORAL Y ESCRITA.",
+            "codigo_completo": "593117 - 01",
+            "codigo_corto": "01",
+            "fase": "ANALISIS"
+        },
+        {
+            "nombre_resultado": "DEFINIR ESPECIFICACIONES TÉCNICAS DEL SOFTWARE DE ACUERDO CON LAS CARACTERÍSTICAS DEL SOFTWARE A",
+            "codigo_completo": "593060 - 01",
+            "codigo_corto": "01",
+            "fase": "ANALISIS"
+        },
+        {
+            "nombre_resultado": "VALIDAR LAS CONDICIONES DE LA PROPUESTA TÉCNICA DEL SOFTWARE DE ACUERDO CON LOS INTERESES DE LAS PARTES.",
+            "codigo_completo": "593061 - 03",
+            "codigo_corto": "03",
+            "fase": "ANALISIS"
+        },
+        {
+            "nombre_resultado": "ELABORAR PROPUESTA TÉCNICA DEL SOFTWARE DE ACUERDO CON LAS ESPECIFICACIONES TÉCNICAS DEFINIDAS.",
+            "codigo_completo": "593062 - 02",
+            "codigo_corto": "02",
+            "fase": "ANALISIS"
+        },
+        {
+            "nombre_resultado": "RELACIONAR LOS PROCESOS COMUNICATIVOS TENIENDO EN CUENTA CRITERIOS DE LÓGICA Y RACIONALIDAD.",
+            "codigo_completo": "593224 - 03",
+            "codigo_corto": "03",
+            "fase": "ANALISIS"
+        },
+        {
+            "nombre_resultado": "ESTABLECER PROCESOS DE ENRIQUECIMIENTO LEXICAL Y ACCIONES DE MEJORAMIENTO EN EL DESARROLLO DE PROCESOS COMUNICATIVOS SEGÚN REQUERIMIENTOS DEL CONTEXTO.",
+            "codigo_completo": "593226 - 04",
+            "codigo_corto": "04",
+            "fase": "ANALISIS"
+        },
+        {
+            "nombre_resultado": "ARGUMENTAR EN FORMA ORAL Y ESCRITA ATENDIENDO LAS EXIGENCIAS Y PARTICULARIDADES DE LAS DIVERSAS SITUACIONES COMUNICATIVAS MEDIANTE LOS DISTINTOS SISTEMAS DE REPRESENTACIÓN.",
+            "codigo_completo": "593227 - 02",
+            "codigo_corto": "02",
+            "fase": "ANALISIS"
+        },
+        {
+            "nombre_resultado": "REALIZAR PRUEBAS AL SOFTWARE PARA VERIFICAR SU FUNCIONALIDAD.",
+            "codigo_completo": "593105 - 05",
+            "codigo_corto": "05",
+            "fase": "EJECUCION"
+        },
+        {
+            "nombre_resultado": "PLANEAR ACTIVIDADES DE CONSTRUCCIÓN DEL SOFTWARE DE ACUERDO CON EL DISEÑO ESTABLECIDO.",
+            "codigo_completo": "593106 - 01",
+            "codigo_corto": "01",
+            "fase": "EJECUCION"
+        },
+        {
+            "nombre_resultado": "CODIFICAR EL SOFTWARE DE ACUERDO CON EL DISEÑO ESTABLECIDO.",
+            "codigo_completo": "593108 - 04",
+            "codigo_corto": "04",
+            "fase": "EJECUCION"
+        },
+        {
+            "nombre_resultado": "INCORPORAR ACTIVIDADES DE ASEGURAMIENTO DE LA CALIDAD DEL SOFTWARE DE ACUERDO CON ESTÁNDARES DE LA INDUSTRIA.",
+            "codigo_completo": "593146 - 01",
+            "codigo_corto": "01",
+            "fase": "EJECUCION"
+        },
+        {
+            "nombre_resultado": "PROPONER ACCIONES DE MEJORA PARA EL MANEJO AMBIENTAL Y EL CONTROL DE LA SST, DE ACUERDO CON ESTRATEGIAS DE TRABAJO, COLABORATIVO, COOPERATIVO Y COORDINADO EN EL CONTEXTO PRODUCTIVO Y SOCIAL.",
+            "codigo_completo": "593155 - 04",
+            "codigo_corto": "04",
+            "fase": "EJECUCION"
+        },
+        {
+            "nombre_resultado": "REALIZAR SEGUIMIENTO Y ACOMPAÑAMIENTO AL DESARROLLO DE LOS PLANES Y PROGRAMAS AMBIENTALES Y SST, SEGÚN EL ÁREA DE DESEMPEÑO.",
+            "codigo_completo": "593157 - 03",
+            "codigo_corto": "03",
+            "fase": "EJECUCION"
+        },
+        {
+            "nombre_resultado": "CREAR COMPONENTES FRONT-END DEL SOFTWARE DE ACUERDO CON EL DISEÑO.",
+            "codigo_completo": "593104 - 03",
+            "codigo_corto": "03",
+            "fase": "EJECUCION"
+        },
+        {
+            "nombre_resultado": "CONSTRUIR LA BASE DE DATOS PARA EL SOFTWARE A PARTIR DEL MODELO DE DATOS.",
+            "codigo_completo": "593107 - 02",
+            "codigo_corto": "02",
+            "fase": "EJECUCION"
+        },
+        {
+            "nombre_resultado": "EXPLICAR LAS FUNCIONES DE SU OCUPACIÓN LABORAL USANDO EXPRESIONES DE ACUERDO AL NIVEL REQUERIDO POR EL PROGRAMA DE FORMACIÓN.",
+            "codigo_completo": "593113 - 06",
+            "codigo_corto": "06",
+            "fase": "EJECUCION"
+        },
+        {
+            "nombre_resultado": "PRESENTAR UN PROCESO PARA LA REALIZACIÓN DE UNA ACTIVIDAD EN SU QUEHACER LABORAL DE ACUERDO CON LOS PROCEDIMIENTOS ESTABLECIDOS DESDE SU PROGRAMA DE FORMACIÓN.",
+            "codigo_completo": "593116 - 05",
+            "codigo_corto": "05",
+            "fase": "EJECUCION"
+        },
+        {
+            "nombre_resultado": "EJECUTAR ACTIVIDADES DE ACONDICIONAMIENTO FÍSICO ORIENTADAS HACIA EL MEJORAMIENTO DE LA CONDICIÓN FÍSICA EN LOS CONTEXTOS PRODUCTIVO Y SOCIAL.",
+            "codigo_completo": "593121 - 03",
+            "codigo_corto": "03",
+            "fase": "EJECUCION"
+        },
+        {
+            "nombre_resultado": "IMPLEMENTAR UN PLAN DE ERGONOMÍA Y PAUSAS ACTIVAS SEGÚN LAS CARACTERÍSTICAS DE LA FUNCIÓN",
+            "codigo_completo": "593122 - 04",
+            "codigo_corto": "04",
+            "fase": "EJECUCION"
+        },
+        {
+            "nombre_resultado": "APLICAR EN LA RESOLUCIÓN DE PROBLEMAS REALES DEL SECTOR PRODUCTIVO, LOS CONOCIMIENTOS, HABILIDADES Y DESTREZAS PERTINENTES A LAS COMPETENCIAS DEL PROGRAMA DE FORMACIÓN ASUMIENDO ESTRATEGIAS Y METODOLOGÍAS DE AUTOGESTIÓN",
+            "codigo_completo": "590803 - 00",
+            "codigo_corto": "00",
+            "fase": "EVALUACION"
+        },
+        {
+            "nombre_resultado": "DOCUMENTAR EL PROCESO DE IMPLANTACIÓN DE SOFTWARE SIGUIENDO ESTÁNDARES DE CALIDAD.",
+            "codigo_completo": "593109 - 03",
+            "codigo_corto": "03",
+            "fase": "EVALUACION"
+        },
+        {
+            "nombre_resultado": "DESPLEGAR EL SOFTWARE DE ACUERDO CON LA ARQUITECTURA Y LAS POLÍTICAS ESTABLECIDAS.",
+            "codigo_completo": "593110 - 02",
+            "codigo_corto": "02",
+            "fase": "EVALUACION"
+        },
+        {
+            "nombre_resultado": "PLANEAR ACTIVIDADES DE IMPLANTACIÓN DEL SOFTWARE DE ACUERDO CON LAS CONDICIONES DEL SISTEMA.",
+            "codigo_completo": "593111 - 01",
+            "codigo_corto": "01",
+            "fase": "EVALUACION"
+        },
+        {
+            "nombre_resultado": "IMPLANTAR EL SOFTWARE DE ACUERDO CON LOS NIVELES DE SERVICIO ESTABLECIDOS CON EL CLIENTE.",
+            "codigo_completo": "593112 - 04",
+            "codigo_corto": "04",
+            "fase": "EVALUACION"
+        },
+        {
+            "nombre_resultado": "IMPLEMENTAR ACCIONES DE MEJORA RELACIONADAS CON EL USO DE EXPRESIONES, ESTRUCTURAS Y DESEMPEÑO SEGÚN LOS RESULTADOS DE APRENDIZAJE FORMULADOS PARA EL PROGRAMA.",
+            "codigo_completo": "593114 - 04",
+            "codigo_corto": "04",
+            "fase": "EVALUACION"
+        },
+        {
+            "nombre_resultado": "Reconocer el trabajo como factor de movilidad social y transformación vital con referencia a la fenomenología y a los derechos fundamentales en el trabajo.",
+            "codigo_completo": "593243 - 01",
+            "codigo_corto": "01",
+            "fase": "EVALUACION"
+        },
+        {
+            "nombre_resultado": "Practicar los derechos fundamentales en el trabajo de acuerdo con la Constitución Política y los Convenios Internacionales.",
+            "codigo_completo": "593244 - 03",
+            "codigo_corto": "03",
+            "fase": "EVALUACION"
+        },
+        {
+            "nombre_resultado": "Valorar la importancia de la ciudadanía laboral con base en el estudio de los derechos humanos y fundamentales en el trabajo.",
+            "codigo_completo": "593245 - 02",
+            "codigo_corto": "02",
+            "fase": "EVALUACION"
+        },
+        {
+            "nombre_resultado": "Participar en acciones solidarias teniendo en cuenta el ejercicio de los derechos humanos, de los pueblos y de la naturaleza.",
+            "codigo_completo": "593246 - 04",
+            "codigo_corto": "04",
+            "fase": "EVALUACION"
+        },
+        {
+            "nombre_resultado": "VERIFICAR LA CALIDAD DEL SOFTWARE DE ACUERDO CON LAS PRÁCTICAS ASOCIADAS EN LOS PROCESOS DE",
+            "codigo_completo": "593144 - 02",
+            "codigo_corto": "02",
+            "fase": "EVALUACION"
+        },
+        {
+            "nombre_resultado": "REALIZAR ACTIVIDADES DE MEJORA DE LA CALIDAD DEL SOFTWARE A PARTIR DE LOS RESULTADOS DE LA VERIFICACIÓN.",
+            "codigo_completo": "593145 - 03",
+            "codigo_corto": "03",
+            "fase": "EVALUACION"
+        },
+        {
+            "nombre_resultado": "CARACTERIZAR LA IDEA DE NEGOCIO TENIENDO EN CUENTA LAS OPORTUNIDADES Y NECESIDADES DEL SECTOR PRODUCTIVO Y SOCIAL.",
+            "codigo_completo": "593259 - 02",
+            "codigo_corto": "02",
+            "fase": "EVALUACION"
+        },
+        {
+            "nombre_resultado": "ESTRUCTURAR EL PLAN DE NEGOCIO DE ACUERDO CON LAS CARACTERÍSTICAS EMPRESARIALES Y TENDENCIAS DE MERCADO.",
+            "codigo_completo": "593340 - 03",
+            "codigo_corto": "03",
+            "fase": "EVALUACION"
+        },
+        {
+            "nombre_resultado": "VALORAR LA PROPUESTA DE NEGOCIO CONFORME CON SU ESTRUCTURA Y NECESIDADES DEL SECTOR PRODUCTIVO Y SOCIAL.",
+            "codigo_completo": "593341 - 04",
+            "codigo_corto": "04",
+            "fase": "EVALUACION"
+        },
+        {
+            "nombre_resultado": "INTEGRAR ELEMENTOS DE LA CULTURA EMPRENDEDORA TENIENDO EN CUENTA EL PERFIL PERSONAL Y EL CONTEXTO DE DESARROLLO SOCIAL.",
+            "codigo_completo": "593342 - 01",
+            "codigo_corto": "01",
+            "fase": "EVALUACION"
+        },
+        {
+            "nombre_resultado": "DETERMINAR LAS",
+            "codigo_completo": "593100 - 03",
+            "codigo_corto": "03",
+            "fase": "PLANEACION"
+        },
+        {
+            "nombre_resultado": "DISCUTIR SOBRE POSIBLES SOLUCIONES A PROBLEMAS DENTRO DE UN RANGO VARIADO DE CONTEXTOS SOCIALES Y LABORALES.",
+            "codigo_completo": "593118 - 03",
+            "codigo_corto": "03",
+            "fase": "ANALISIS"
+        },
+        {
+            "nombre_resultado": "PRACTICAR HÁBITOS SALUDABLES MEDIANTE LA APLICACIÓN DE FUNDAMENTOS DE NUTRICIÓN E HIGIENE.",
+            "codigo_completo": "593119 - 02",
+            "codigo_corto": "02",
+            "fase": "ANALISIS"
+        },
+        {
+            "nombre_resultado": "DESARROLLAR HABILIDADES PSICOMOTRICES EN EL CONTEXTO PRODUCTIVO Y SOCIAL.",
+            "codigo_completo": "593120 - 01",
+            "codigo_corto": "01",
+            "fase": "ANALISIS"
+        },
+        {
+            "nombre_resultado": "ANALIZAR LAS ESTRATEGIAS PARA LA PREVENCIÓN Y CONTROL DE LOS IMPACTOS AMBIENTALES Y DE LOS ACCIDENTES Y ENFERMEDADES LABORALES (ATEL) DE ACUERDO CON LAS POLÍTICAS ORGANIZACIONALES Y EL ENTORNO SOCIAL.",
+            "codigo_completo": "593156 - 01",
+            "codigo_corto": "01",
+            "fase": "ANALISIS"
+        },
+        {
+            "nombre_resultado": "IMPLEMENTAR ESTRATEGIAS PARA EL CONTROL DE LOS IMPACTOS AMBIENTALES Y DE LOS ACCIDENTES Y ENFERMEDADES DE ACUERDO CON LOS PLANES Y PROGRAMAS ESTABLECIDOS POR LA ORGANIZACIÓN.",
+            "codigo_completo": "593158 - 02",
+            "codigo_corto": "02",
+            "fase": "ANALISIS"
+        },
+        {
+            "nombre_resultado": "PROMOVER MI DIGNIDAD Y LA DEL OTRO A PARTIR DE LOS PRINCIPIOS Y VALORES ÉTICOS COMO APORTE EN LA INSTAURACIÓN DE UNA CULTURA DE PAZ.",
+            "codigo_completo": "593149 - 01",
+            "codigo_corto": "01",
+            "fase": "PLANEACION"
+        },
+        {
+            "nombre_resultado": "CONTRIBUIR CON EL FORTALECIMIENTO DE LA CULTURA DE PAZ A PARTIR DE LA DIGNIDAD HUMANA Y LAS ESTRATEGIAS PARA LA TRANSFORMACIÓN DE CONFLICTOS.",
+            "codigo_completo": "593150 - 04",
+            "codigo_corto": "04",
+            "fase": "PLANEACION"
+        },
+        {
+            "nombre_resultado": "PROPONER SOLUCIONES A LAS NECESIDADES DEL CONTEXTO SEGÚN RESULTADOS DE LA INVESTIGACIÓN.",
+            "codigo_completo": "593235 - 04",
+            "codigo_corto": "04",
+            "fase": "PLANEACION"
+        },
+        {
+            "nombre_resultado": "ANALIZAR EL CONTEXTO PRODUCTIVO SEGÚN SUS CARACTERÍSTICAS Y NECESIDADES.",
+            "codigo_completo": "593236 - 01",
+            "codigo_corto": "01",
+            "fase": "PLANEACION"
+        },
+        {
+            "nombre_resultado": "ARGUMENTAR ASPECTOS TEÓRICOS DEL PROYECTO SEGÚN REFERENTES NACIONALES E INTERNACIONALES.",
+            "codigo_completo": "593237 - 03",
+            "codigo_corto": "03",
+            "fase": "PLANEACION"
+        },
+        {
+            "nombre_resultado": "ESTRUCTURAR EL PROYECTO DE ACUERDO A CRITERIOS DE LA INVESTIGACIÓN.",
+            "codigo_completo": "593238 - 02",
+            "codigo_corto": "02",
+            "fase": "PLANEACION"
+        },
+        {
+            "nombre_resultado": "DESARROLLAR PROCESOS LÓGICOS A TRAVÉS DE LA IMPLEMENTACIÓN DE ALGORITMOS.",
+            "codigo_completo": "592376 - 03",
+            "codigo_corto": "03",
+            "fase": "PLANEACION"
+        },
+        {
+            "nombre_resultado": "SOLUCIONAR PROBLEMAS ASOCIADOS CON EL SECTOR PRODUCTIVO CON BASE EN LOS PRINCIPIOS Y LEYES DE LA FÍSICA.",
+            "codigo_completo": "593159 - 02",
+            "codigo_corto": "02",
+            "fase": "PLANEACION"
+        },
+        {
+            "nombre_resultado": "PROPONER ACCIONES DE MEJORA EN LOS PROCESOS PRODUCTIVOS DE ACUERDO CON LOS PRINCIPIOS Y LEYES DE LA FÍSICA.",
+            "codigo_completo": "593160 - 04",
+            "codigo_corto": "04",
+            "fase": "PLANEACION"
+        },
+        {
+            "nombre_resultado": "VERIFICAR LAS TRANSFORMACIONES FÍSICAS DE LA MATERIA UTILIZANDO HERRAMIENTAS TECNOLÓGICAS.",
+            "codigo_completo": "593161 - 03",
+            "codigo_corto": "03",
+            "fase": "PLANEACION"
+        },
+        {
+            "nombre_resultado": "IDENTIFICAR LOS PRINCIPIOS Y LEYES DE LA FÍSICA EN LA SOLUCIÓN DE PROBLEMAS DE ACUERDO AL CONTEXTO PRODUCTIVO.",
+            "codigo_completo": "593162 - 01",
+            "codigo_corto": "01",
+            "fase": "PLANEACION"
+        },
+        {
+            "nombre_resultado": "RESOLVER PROBLEMAS MATEMÁTICOS A PARTIR DE SITUACIONES",
+            "codigo_completo": "593255 - 03",
+            "codigo_corto": "03",
+            "fase": "PLANEACION"
+        },
+        {
+            "nombre_resultado": "IDENTIFICAR MODELOS MATEMÁTICOS DE ACUERDO CON LOS REQUERIMIENTOS DEL PROBLEMA PLANTEADO EN CONTEXTOS SOCIALES Y PRODUCTIVO.",
+            "codigo_completo": "593256 - 01",
+            "codigo_corto": "01",
+            "fase": "PLANEACION"
+        },
+        {
+            "nombre_resultado": "PROPONER ACCIONES DE MEJORA FRENTE A LOS RESULTADOS DE LOS PROCEDIMIENTOS MATEMÁTICOS DE ACUERDO CON EL PROBLEMA PLANTEADO.",
+            "codigo_completo": "593257 - 04",
+            "codigo_corto": "04",
+            "fase": "PLANEACION"
+        },
+        {
+            "nombre_resultado": "PLANTEAR PROBLEMAS MATEMÁTICOS A PARTIR DE SITUACIONES GENERADAS EN EL CONTEXTO SOCIAL Y PRODUCTIVO.",
+            "codigo_completo": "593258 - 02",
+            "codigo_corto": "02",
+            "fase": "PLANEACION"
+        }
+    ]
+}
