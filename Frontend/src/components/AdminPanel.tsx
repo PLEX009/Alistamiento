@@ -1,11 +1,12 @@
 import { useState, useEffect, useRef } from 'react';
-import { Users, GraduationCap, Folder, FileText, BarChart3, ChevronDown } from 'lucide-react';
+import { Users, GraduationCap, Folder, FileText, BarChart3, ChevronDown, Briefcase } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 import type { Usuario } from '../types';
 import { useAuth } from '../context/AuthContext';
 import { UsuariosTab } from './UsuariosTab';
 import { ProgramasTab } from './ProgramasTab';
+import { ProyectosTab } from './ProyectosTab';
 import { FichasTab } from './FichasTab';
 import { ResultadosTab } from './ResultadosTab';
 import { ReportesTab } from './ReportesTab';
@@ -24,7 +25,7 @@ export function AdminPanel({ user, onLogout }: AdminPanelProps) {
   const urlTab = pathParts[2] || 'usuarios'; // /admin/fichas -> 'fichas'
 
   // Validar que el tab de la URL sea válido
-  const validTabs = ['usuarios', 'programas', 'fichas'];
+  const validTabs = ['usuarios', 'programas', 'proyectos', 'fichas'];
   const initialTab = validTabs.includes(urlTab) ? urlTab : 'usuarios';
 
   const [activeTab, setActiveTab] = useState(initialTab);
@@ -123,7 +124,7 @@ export function AdminPanel({ user, onLogout }: AdminPanelProps) {
       {/* Main Content */}
       <main className="p-6">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="max-w-2xl mx-auto grid grid-cols-3 gap-2 mb-6 h-auto">
+          <TabsList className="max-w-3xl mx-auto grid grid-cols-4 gap-2 mb-6 h-auto">
             <TabsTrigger value="usuarios" className="flex items-center gap-2">
               <Users className="w-4 h-4" />
               <span className="hidden sm:inline">Usuarios</span>
@@ -131,6 +132,10 @@ export function AdminPanel({ user, onLogout }: AdminPanelProps) {
             <TabsTrigger value="programas" className="flex items-center gap-2">
               <GraduationCap className="w-4 h-4" />
               <span className="hidden sm:inline">Programas</span>
+            </TabsTrigger>
+            <TabsTrigger value="proyectos" className="flex items-center gap-2">
+              <Briefcase className="w-4 h-4" />
+              <span className="hidden sm:inline">Proyectos</span>
             </TabsTrigger>
             <TabsTrigger value="fichas" className="flex items-center gap-2">
               <Folder className="w-4 h-4" />
@@ -144,6 +149,10 @@ export function AdminPanel({ user, onLogout }: AdminPanelProps) {
 
           <TabsContent value="programas">
             <ProgramasTab />
+          </TabsContent>
+
+          <TabsContent value="proyectos">
+            <ProyectosTab />
           </TabsContent>
 
           <TabsContent value="fichas">

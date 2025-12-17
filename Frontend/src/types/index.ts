@@ -41,7 +41,27 @@ export interface ProgramaFormativo {
   duracion_productiva: number | null;
   nombre?: string;
   nombre_programa?: string;
+  // Additional fields
+  codigo_programa?: string;
+  duracion_total_programa?: number;
+  duracion_etapa_lectiva?: number;
+  duracion_etapa_productiva?: number;
+  fecha_inicio?: string | null;
+  fecha_fin?: string | null;
 }
+
+export interface ProyectoFormativo {
+  id_proyecto: number;
+  codigo_proyecto: string;
+  nombre_proyecto: string;
+  tiempo_de_ejecucion?: number;
+  info_adicional?: string;
+  id_programa: number;
+  // Joined fields
+  programa_nombre?: string;
+  codigo_programa?: string;
+}
+
 
 export interface InstructorCompetencia {
   id_instructor: number;

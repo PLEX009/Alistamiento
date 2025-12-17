@@ -31,6 +31,8 @@ export function ProgramasFormModal({
     const [duracionTotal, setDuracionTotal] = useState(0);
     const [duracionLectiva, setDuracionLectiva] = useState(0);
     const [duracionProductiva, setDuracionProductiva] = useState(0);
+    const [fechaInicio, setFechaInicio] = useState('');
+    const [fechaFin, setFechaFin] = useState('');
 
     // Load initial data
     useEffect(() => {
@@ -44,6 +46,8 @@ export function ProgramasFormModal({
                 setDuracionTotal(programaToEdit.duracion_total || 0);
                 setDuracionLectiva(programaToEdit.duracion_lectiva || 0);
                 setDuracionProductiva(programaToEdit.duracion_productiva || 0);
+                setFechaInicio(programaToEdit.fecha_inicio || '');
+                setFechaFin(programaToEdit.fecha_fin || '');
             } else {
                 resetForm();
             }
@@ -59,6 +63,8 @@ export function ProgramasFormModal({
         setDuracionTotal(0);
         setDuracionLectiva(0);
         setDuracionProductiva(0);
+        setFechaInicio('');
+        setFechaFin('');
     };
 
     const handleSubmit = async (e: React.FormEvent) => {
@@ -73,8 +79,10 @@ export function ProgramasFormModal({
                 tipo_programa: tipo,
                 version,
                 duracion_total_programa: duracionTotal,
-                duracion_lectiva: duracionLectiva,
-                duracion_productiva: duracionProductiva
+                duracion_etapa_lectiva: duracionLectiva,
+                duracion_etapa_productiva: duracionProductiva,
+                fecha_inicio: fechaInicio || null,
+                fecha_fin: fechaFin || null
             };
 
             if (programaToEdit) {
@@ -193,6 +201,27 @@ export function ProgramasFormModal({
                                 value={duracionProductiva}
                                 onChange={(e) => setDuracionProductiva(parseInt(e.target.value) || 0)}
                                 min={0}
+                            />
+                        </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                            <Label htmlFor="fechaInicio">Fecha Inicio</Label>
+                            <Input
+                                id="fechaInicio"
+                                type="date"
+                                value={fechaInicio}
+                                onChange={(e) => setFechaInicio(e.target.value)}
+                            />
+                        </div>
+                        <div className="space-y-2">
+                            <Label htmlFor="fechaFin">Fecha Fin</Label>
+                            <Input
+                                id="fechaFin"
+                                type="date"
+                                value={fechaFin}
+                                onChange={(e) => setFechaFin(e.target.value)}
                             />
                         </div>
                     </div>

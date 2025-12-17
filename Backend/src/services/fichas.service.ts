@@ -152,21 +152,25 @@ export async function createFicha(fichaData: CreateFichaData): Promise<number> {
 
 /**
  * Copiar competencias y resultados de aprendizaje del programa a la ficha
+ * Incluye:
+ * - Competencias a nivel de programa (id_ficha IS NULL)
+ * - Sus resultados correspondientes
  */
 async function copiarCompetenciasYResultados(connection: PoolConnection, id_ficha: number, id_programa: number): Promise<void> {
     try {
         console.log(`[copiarCompetenciasYResultados] Iniciando copia para ficha ${id_ficha}, programa ${id_programa}`);
 
-        // Obtener competencias del programa
+        // Obtener competencias del programa (SIN id_ficha - plantillas a nivel programa)
         const [competenciasPrograma] = await connection.query<RowDataPacket[]>(`
-            SELECT * FROM competencias WHERE id_programa = ?
+            SELECT * FROM competencias 
+            WHERE id_programa = ? AND id_ficha IS NULL
         `, [id_programa]);
 
         const competenciasArray = Array.isArray(competenciasPrograma) ? competenciasPrograma : [];
-        console.log(`[copiarCompetenciasYResultados] Competencias encontradas: ${competenciasArray.length}`);
+        console.log(`[copiarCompetenciasYResultados] Competencias de programa encontradas (id_ficha IS NULL): ${competenciasArray.length}`);
 
         if (competenciasArray.length === 0) {
-            console.log(`[copiarCompetenciasYResultados] No hay competencias para el programa ${id_programa}`);
+            console.log(`[copiarCompetenciasYResultados] No hay competencias a nivel de programa para ${id_programa}`);
             return;
         }
 
@@ -177,12 +181,13 @@ async function copiarCompetenciasYResultados(connection: PoolConnection, id_fich
             // Insertar la competencia duplicada para esta ficha
             const [resultCompetencia] = await connection.query<ResultSetHeader>(`
                 INSERT INTO competencias 
-                (nombre_competencia, codigo_competencia, duracion_competencia, id_programa, id_ficha)
-                VALUES (?, ?, ?, ?, ?)
+                (nombre_competencia, codigo_competencia, duracion_competencia, norma_competencia, id_programa, id_ficha)
+                VALUES (?, ?, ?, ?, ?, ?)
             `, [
                 competencia.nombre_competencia,
                 competencia.codigo_competencia || null,
                 competencia.duracion_competencia || null,
+                competencia.norma_competencia || null,
                 id_programa,
                 id_ficha
             ]);
@@ -190,50 +195,50 @@ async function copiarCompetenciasYResultados(connection: PoolConnection, id_fich
             const id_competencia_nueva = resultCompetencia.insertId;
             console.log(`[copiarCompetenciasYResultados] Competencia duplicada con ID: ${id_competencia_nueva}`);
 
-            // Obtener resultados de esta competencia del programa
+            // Obtener resultados de esta competencia del programa (con id_ficha IS NULL)
             const [resultados] = await connection.query<RowDataPacket[]>(`
                 SELECT * FROM resultado_de_aprendizaje 
-                WHERE id_competencia = ?
+                WHERE id_competencia = ? AND id_ficha IS NULL
                 ORDER BY orden
             `, [competencia.id_competencia]);
 
             const resultadosArray = Array.isArray(resultados) ? resultados : [];
-            console.log(`[copiarCompetenciasYResultados] Resultados encontrados: ${resultadosArray.length}`);
+            console.log(`[copiarCompetenciasYResultados] Resultados de programa encontrados: ${resultadosArray.length}`);
 
             // Copiar resultados a la nueva competencia
             for (let i = 0; i < resultadosArray.length; i++) {
                 const resultado = resultadosArray[i];
-                const fase_vista = await calcularFaseVista(connection, resultado.fase_base, id_ficha);
+
+                console.log(`[copiarCompetenciasYResultados] Duplicando resultado: ${resultado.nombre_resultado}`);
 
                 await connection.query(`
                     INSERT INTO resultado_de_aprendizaje 
-                    (nombre_resultado, id_competencia, id_ficha, fase_base, fase_vista, orden)
-                    VALUES (?, ?, ?, ?, ?, ?)
+                    (nombre_resultado, codigo, id_competencia, id_ficha, fase_base, fase_vista, orden,
+                     conocimientos_saber, conocimientos_proceso, criterios_evaluacion,
+                     actividad_aprendizaje, evidencia_aprendizaje, estrategias_didacticas,
+                     materiales_formacion, actividad_proyecto)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 `, [
                     resultado.nombre_resultado,
+                    resultado.codigo || null,
                     id_competencia_nueva,
                     id_ficha,
                     resultado.fase_base || null,
-                    fase_vista,
-                    i
+                    resultado.fase_vista || null,
+                    resultado.orden || i,
+                    resultado.conocimientos_saber || null,
+                    resultado.conocimientos_proceso || null,
+                    resultado.criterios_evaluacion || null,
+                    resultado.actividad_aprendizaje || null,
+                    resultado.evidencia_aprendizaje || null,
+                    resultado.estrategias_didacticas || null,
+                    resultado.materiales_formacion || null,
+                    resultado.actividad_proyecto || null
                 ]);
             }
 
             if (resultadosArray.length === 0) {
-                // Si no hay resultados, crear uno genérico
-                const fase_vista = await calcularFaseVista(connection, competencia.fase_base, id_ficha);
-
-                await connection.query(`
-                    INSERT INTO resultado_de_aprendizaje 
-                    (nombre_resultado, id_competencia, id_ficha, fase_base, fase_vista, orden)
-                    VALUES (?, ?, ?, ?, ?, 0)
-                `, [
-                    competencia.nombre_competencia || 'Resultado de aprendizaje',
-                    id_competencia_nueva,
-                    id_ficha,
-                    competencia.fase_base || null,
-                    fase_vista
-                ]);
+                console.log(`[copiarCompetenciasYResultados] No hay resultados para la competencia, no se crea resultado genérico`);
             }
         }
 

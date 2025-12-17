@@ -410,47 +410,6 @@ export function FichasTab() {
                             size="sm"
                             onClick={() => {
                               setSelectedFichaId(fichaId);
-                              setCompetenciaForm({
-                                norma_competencia: '',
-                                codigo_competencia: '',
-                                nombre_competencia: '',
-                                duracion_competencia: 0,
-                                id_programa: f.id_programa || null
-                              });
-                              setOpenNuevaCompetencia(true);
-                            }}
-                            className="flex items-center gap-2 text-blue-600 hover:text-blue-700 hover:bg-blue-50"
-                          >
-                            <Award className="w-4 h-4" />
-                            Nueva Competencia
-                          </Button>
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={async () => {
-                              setSelectedFichaId(fichaId);
-                              await loadCompetenciasByFicha(fichaId);
-
-
-                              setResultadoForm({
-                                nombre_resultado: '',
-                                id_competencia: null,
-                                fase_vista: '',
-                                fase_base: '',
-
-                              });
-                              setOpenNuevoResultado(true);
-                            }}
-                            className="flex items-center gap-2 bg-[#2E7D32] text-white hover:bg-[#1B5E20]"
-                          >
-                            <FileText className="w-4 h-4" />
-                            Nuevo Resultado
-                          </Button>
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => {
-                              setSelectedFichaId(fichaId);
                               setOpenAsignar(true);
                             }}
                             className="flex items-center gap-2"

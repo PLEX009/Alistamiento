@@ -8,8 +8,10 @@ import type {
   Usuario,
   ApiResponse,
   InstructorCompetencia,
-  AsignacionFicha
+  AsignacionFicha,
+  ProyectoFormativo
 } from '../src/types';
+
 
 const API_BASE_URL = (typeof import.meta !== 'undefined' && (import.meta as any).env?.VITE_API_BASE_URL)
   ? (import.meta as any).env.VITE_API_BASE_URL
@@ -321,6 +323,32 @@ class ApiService {
       method: 'DELETE',
     });
   }
+
+  // ============ PROYECTOS ============
+  async getProyectos(): Promise<ApiResponse<ProyectoFormativo[]>> {
+    return this.request<ProyectoFormativo[]>('/proyectos');
+  }
+
+  async createProyecto(payload: any): Promise<ApiResponse<{ id_proyecto: number }>> {
+    return this.request('/proyectos', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  }
+
+  async updateProyecto(id: number, payload: any): Promise<ApiResponse<void>> {
+    return this.request(`/proyectos/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    });
+  }
+
+  async deleteProyecto(id: number): Promise<ApiResponse<void>> {
+    return this.request(`/proyectos/${id}`, {
+      method: 'DELETE',
+    });
+  }
+
 
   // ============ ACTAS ============
   async getActasByFicha(idFicha: number): Promise<ApiResponse<any[]>> {

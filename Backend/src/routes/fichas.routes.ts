@@ -235,26 +235,33 @@ router.get('/:id/competencias', async (req, res) => {
 
 /**
  * GET /api/fichas/:id/resultados
- * Obtener TODOS los resultados de aprendizaje del programa de la ficha
- * Retorna fase_vista para agrupar resultados en el frontend
+ * Obtener resultados de aprendizaje específicos de esta ficha
+ * 
+ * IMPORTANTE: Solo muestra resultados con id_ficha = :id
+ * - Cuando se crea una ficha, se duplican las competencias/resultados del programa
+ * - Después solo se muestran los específicos de esta ficha
+ * - Si se agrega una nueva competencia/resultado al programa DESPUÉS de crear la ficha,
+ *   NO aparecerá en esta ficha (solo en nuevas fichas creadas después)
  */
 router.get('/:id/resultados', async (req, res) => {
   try {
     const { id } = req.params;
 
-    // Obtener resultados del programa de esta ficha
-    // FILTRO IMPORTANTE: Solo resultados asignados a esta ficha (r.id_ficha = id)
+    // Obtener SOLO resultados específicos de esta ficha (id_ficha = :id)
     const resultados = await query(`
       SELECT
         r.id_resultado as id,
         r.nombre_resultado as nombre,
-        NULL as codigo,
+        r.codigo as codigo,
         NULL as estado,
-        COALESCE(pr.instructor_id, r.id_usuario) as instructor_asignado,
+        r.id_usuario as instructor_asignado,
         r.id_competencia as competencia_id,
         NULL as horas_resultado,
         r.fase_base,
         r.fase_vista,
+        r.id_ficha,
+        r.orden,
+        r.culminado,
         -- Campos del formulario de detalles
         r.actividad_proyecto,
         r.conocimientos_saber,
@@ -269,28 +276,35 @@ router.get('/:id/resultados', async (req, res) => {
         c.duracion_competencia as competencia_horas,
         c.id_programa as competencia_programa,
         u.nom_completo as instructor_nombre,
-        pr.fase as fase_planeada,
-        -- Calcular horas: (duracion_competencia / cantidad de resultados de esa competencia) / veces que se repite este nombre_resultado en la ficha
+        -- Calcular horas: (duracion_competencia / cantidad de resultados de esa competencia en esta ficha)
         CASE 
-          WHEN (SELECT COUNT(*) FROM resultado_de_aprendizaje r2 WHERE r2.id_competencia = r.id_competencia AND r2.id_ficha = ?) > 0
-            AND (SELECT COUNT(*) FROM resultado_de_aprendizaje r3 WHERE r3.nombre_resultado = r.nombre_resultado AND r3.id_ficha = ?) > 0
-          THEN (CAST(c.duracion_competencia AS DECIMAL(10,2)) / (SELECT COUNT(*) FROM resultado_de_aprendizaje r2 WHERE r2.id_competencia = r.id_competencia AND r2.id_ficha = ?)) 
-               / (SELECT COUNT(*) FROM resultado_de_aprendizaje r3 WHERE r3.nombre_resultado = r.nombre_resultado AND r3.id_ficha = ?)
+          WHEN (
+            SELECT COUNT(*) 
+            FROM resultado_de_aprendizaje r2 
+            WHERE r2.id_competencia = r.id_competencia 
+              AND r2.id_ficha = ?
+          ) > 0
+          THEN CAST(c.duracion_competencia AS DECIMAL(10,2)) / (
+            SELECT COUNT(*) 
+            FROM resultado_de_aprendizaje r2 
+            WHERE r2.id_competencia = r.id_competencia 
+              AND r2.id_ficha = ?
+          )
           ELSE 0
         END as horas_calculadas
       FROM resultado_de_aprendizaje r
       INNER JOIN competencias c ON r.id_competencia = c.id_competencia
-      LEFT JOIN planeacion_resultados pr ON r.id_resultado = pr.id_resultado AND pr.id_ficha = ?
-      LEFT JOIN usuarios u ON COALESCE(pr.instructor_id, r.id_usuario) = u.id_usuario
+      LEFT JOIN usuarios u ON r.id_usuario = u.id_usuario
       WHERE r.id_ficha = ?
       ORDER BY c.codigo_competencia, r.orden
-    `, [id, id, id, id, id, id]);
+    `, [id, id, id]);
 
-    console.log(`✅ [GET /resultados] Ficha ${id}: ${resultados.length} resultados cargados`);
+    console.log(`✅ [GET /resultados] Ficha ${id}: ${resultados.length} resultados cargados (solo de esta ficha)`);
     console.log(`📊 Ejemplo de resultado:`, resultados.length > 0 ? {
       id: resultados[0].id,
       fase_vista: resultados[0].fase_vista,
       fase_base: resultados[0].fase_base,
+      id_ficha: resultados[0].id_ficha,
       horas_calculadas: resultados[0].horas_calculadas,
       competencia_horas: resultados[0].competencia_horas
     } : 'N/A');

@@ -103,9 +103,12 @@ export async function createPrograma(programaData: Omit<Programa, 'id_programa'>
 }
 
 /**
- * Actualizar un programa
+ * Actualizar un programa formativo
  */
-export async function updatePrograma(id_programa: number, programaData: Partial<Programa>): Promise<void> {
+export async function updatePrograma(
+  id_programa: number,
+  programaData: Partial<Omit<Programa, 'id_programa'>>
+): Promise<void> {
   const fields: string[] = [];
   const values: any[] = [];
 
@@ -129,7 +132,7 @@ export async function updatePrograma(id_programa: number, programaData: Partial<
     fields.push('version = ?');
     values.push(programaData.version);
   }
-  if (programaData.duracion_total_programa) {
+  if (programaData.duracion_total_programa !== undefined) {
     fields.push('duracion_total_programa = ?');
     values.push(programaData.duracion_total_programa);
   }
@@ -140,6 +143,14 @@ export async function updatePrograma(id_programa: number, programaData: Partial<
   if (programaData.duracion_etapa_productiva !== undefined) {
     fields.push('duracion_etapa_productiva = ?');
     values.push(programaData.duracion_etapa_productiva);
+  }
+  if (programaData.fecha_inicio !== undefined) {
+    fields.push('fecha_inicio = ?');
+    values.push(programaData.fecha_inicio);
+  }
+  if (programaData.fecha_fin !== undefined) {
+    fields.push('fecha_fin = ?');
+    values.push(programaData.fecha_fin);
   }
 
   if (fields.length === 0) return;
@@ -152,19 +163,83 @@ export async function updatePrograma(id_programa: number, programaData: Partial<
 }
 
 /**
- * Eliminar un programa (solo si no tiene fichas asociadas)
+ * Eliminar un programa formativo
+ * 
+ * Reglas de eliminación:
+ * 1. No permite eliminar si hay fichas asociadas
+ * 2. No permite eliminar si hay competencias/resultados asociados a fichas (id_ficha IS NOT NULL)
+ * 3. Elimina todos los proyectos asociados al programa
+ * 4. Elimina competencias y resultados plantilla (id_ficha IS NULL)
+ * 5. Elimina el programa
  */
 export async function deletePrograma(id_programa: number): Promise<void> {
-  // Verificar si tiene fichas asociadas
-  const [fichas] = await pool.query<RowDataPacket[]>(`
-    SELECT COUNT(*) as total FROM fichas WHERE id_programa = ?
-  `, [id_programa]);
+  const connection = await pool.getConnection();
 
-  if (fichas[0].total > 0) {
-    throw new Error('No se puede eliminar el programa porque tiene fichas asociadas');
+  try {
+    await connection.beginTransaction();
+    console.log(`[DELETE PROGRAMA] Iniciando eliminación del programa ${id_programa}`);
+
+    // 1. Verificar si hay fichas asociadas
+    const [fichas] = await connection.query<RowDataPacket[]>(`
+      SELECT COUNT(*) as count FROM fichas WHERE id_programa = ?
+    `, [id_programa]);
+
+    if (fichas[0].count > 0) {
+      throw new Error(`No se puede eliminar el programa. Tiene ${fichas[0].count} ficha(s) asociada(s). Elimine las fichas primero.`);
+    }
+
+    // 2. Verificar si hay competencias asociadas a fichas (estas no se deben eliminar)
+    const [competenciasFichas] = await connection.query<RowDataPacket[]>(`
+      SELECT COUNT(*) as count FROM competencias 
+      WHERE id_programa = ? AND id_ficha IS NOT NULL
+    `, [id_programa]);
+
+    if (competenciasFichas[0].count > 0) {
+      throw new Error(`No se puede eliminar el programa. Tiene ${competenciasFichas[0].count} competencia(s) asociada(s) a fichas existentes. Estas competencias pertenecen a las fichas y deben eliminarse junto con ellas.`);
+    }
+
+    // 3. Eliminar resultados de aprendizaje SIN ficha (plantillas del programa)
+    const [resultadosDeleted] = await connection.query<ResultSetHeader>(`
+      DELETE r FROM resultado_de_aprendizaje r
+      INNER JOIN competencias c ON r.id_competencia = c.id_competencia
+      WHERE c.id_programa = ? AND r.id_ficha IS NULL
+    `, [id_programa]);
+    console.log(`[DELETE PROGRAMA] Eliminados ${resultadosDeleted.affectedRows} resultados plantilla`);
+
+    // 4. Eliminar competencias SIN ficha (plantillas del programa)
+    const [competenciasDeleted] = await connection.query<ResultSetHeader>(`
+      DELETE FROM competencias 
+      WHERE id_programa = ? AND id_ficha IS NULL
+    `, [id_programa]);
+    console.log(`[DELETE PROGRAMA] Eliminadas ${competenciasDeleted.affectedRows} competencias plantilla`);
+
+    // 5. Eliminar proyectos formativos asociados
+    const [proyectosDeleted] = await connection.query<ResultSetHeader>(`
+      DELETE FROM proyecto_formativo WHERE id_programa = ?
+    `, [id_programa]);
+    console.log(`[DELETE PROGRAMA] Eliminados ${proyectosDeleted.affectedRows} proyectos formativos`);
+
+    // 6. Eliminar el programa
+    const [programaDeleted] = await connection.query<ResultSetHeader>(`
+      DELETE FROM programa_formativo WHERE id_programa = ?
+    `, [id_programa]);
+
+    if (programaDeleted.affectedRows === 0) {
+      throw new Error('Programa no encontrado');
+    }
+
+    console.log(`[DELETE PROGRAMA] Programa ${id_programa} eliminado exitosamente`);
+    console.log(`[DELETE PROGRAMA] Resumen: ${proyectosDeleted.affectedRows} proyectos, ${competenciasDeleted.affectedRows} competencias, ${resultadosDeleted.affectedRows} resultados eliminados`);
+
+    await connection.commit();
+
+  } catch (error) {
+    await connection.rollback();
+    console.error('[DELETE PROGRAMA] Error:', error);
+    throw error;
+  } finally {
+    connection.release();
   }
-
-  await pool.query('DELETE FROM programa_formativo WHERE id_programa = ?', [id_programa]);
 }
 
 export default {
