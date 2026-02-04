@@ -1,5 +1,7 @@
 # Dependencies
 node_modules/
+Backend/node_modules/
+Frontend/node_modules/
 pnpm-lock.yaml
 yarn.lock
 package-lock.json
